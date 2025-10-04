@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callback</title>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        
+        const hashParams = new URLSearchParams(window.location.hash.substring(1));
+        const accessToken = hashParams.get('access_token');
+        
+        if (accessToken && window.opener && !window.opener.closed) {
+          
+          window.opener.postMessage(
+            { 
+              type: 'discord-auth', 
+              token: accessToken 
+            },
+            'https://geniusiksl.github.io' // Только домен без пути
+          );
+          
+          
+          window.location.href = "https://geniusiksl.github.io/irys-labyrinth/";
+        } else {
+          console.error('Auth failed:', {accessToken, openerAvailable: !!window.opener});
+          window.location.href = "https://geniusiksl.github.io/irys-labyrinth/";
+        }
+      } catch (error) {
+        console.error('Callback error:', error);
+        window.location.href = "https://geniusiksl.github.io/irys-labyrinth/";
+      }
+    });
+  </script>
+</head>
+<body>
+  <p>Processing Discord login...</p>
+</body>
+</html>
